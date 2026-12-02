@@ -1,5 +1,7 @@
 package edu.ifam.tads.dweb.servlet;
+import edu.ifam.tads.dweb.dao.CidadeDAO;
 import edu.ifam.tads.dweb.dao.PessoaDAO;
+import edu.ifam.tads.dweb.model.Cidade;
 import edu.ifam.tads.dweb.model.Pessoa;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -9,9 +11,9 @@ import java.io.IOException;
 import java.sql.SQLException;
 public class PessoaServlet extends HttpServlet {
     private PessoaDAO pessoaDAO = new PessoaDAO();
+    private CidadeDAO cidadeDAO = new CidadeDAO();
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String acao = req.getParameter("acao");
         if (acao == null) {
             acao = "listar";
@@ -20,9 +22,53 @@ public class PessoaServlet extends HttpServlet {
             if (acao.equals("listar")) {
                 req.setAttribute("listaPessoas", pessoaDAO.listar());
                 req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
+            } else if (acao.equals("cadastrar")) {
+            req.setAttribute("listaCidades", cidadeDAO.listar());
+            req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
+            } else if (acao.equals("editar")) {
+                int id = Integer.parseInt(req.getParameter("id"));
+                req.setAttribute("pessoa", pessoaDAO.buscarPorId(id));
+                req.setAttribute("listaCidades", cidadeDAO.listar());
+                req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
             }
         } catch (SQLException e) {
             throw new ServletException("Erro ao listar pessoas", e);
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+// OBRIGATÓRIO: definir UTF-8 antes de ler qualquer parâmetro
+        req.setCharacterEncoding("UTF-8");
+        String acao = req.getParameter("acao");
+        if ("salvar".equals(acao)) {
+            String idParam = req.getParameter("id");
+            String nome = req.getParameter("nome");
+            String telefone = req.getParameter("telefone");
+            String email = req.getParameter("email");
+            String cidadeIdParam = req.getParameter("cidadeId");
+            Pessoa pessoa = new Pessoa();
+            pessoa.setNome(nome);
+            pessoa.setTelefone(telefone);
+            pessoa.setEmail(email);
+            if (cidadeIdParam != null && !cidadeIdParam.isEmpty()) {
+                Cidade cidade = new Cidade();
+                cidade.setId(Integer.parseInt(cidadeIdParam));
+                pessoa.setCidade(cidade);
+            }
+            try {
+                if (idParam != null && !idParam.trim().isEmpty()) {
+                    pessoa.setId(Integer.parseInt(idParam));
+                    pessoaDAO.atualizar(pessoa);
+                } else {
+                    pessoaDAO.inserir(pessoa);
+                }
+                // Padrão Post-Redirect-Get
+                resp.sendRedirect("pessoa?acao=listar");
+            } catch (SQLException e) {
+                throw new ServletException("Erro ao salvar pessoa no banco de dados", e);
+            }
         }
     }
 }

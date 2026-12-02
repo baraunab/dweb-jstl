@@ -40,7 +40,6 @@ language="java" %>
                             <td>${p.id}</td>
                             <!-- c:out protege a página contra ataques XSS -->
                             <td><c:out value="${p.nome}" /></td>
-                            <td><b>Teste<b/></td>
                             <td><c:out value="${p.telefone}" /></td>
                             <td><c:out value="${p.email}" /></td>
                             <td><c:out value="${not empty p.cidade ? p.cidade.nome : '-'}" /></td>
