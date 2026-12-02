@@ -13,8 +13,11 @@ public class PessoaServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         try {
-            //mudança do id de pessoa com cidade_id = null
-            Pessoa pessoa = pessoaDAO.buscarPorId(4);
+
+            //ao colocar http://localhost:8081/pessoa?id=1, o conteudo muda de acordo com o id da pessoa no sql
+            String id = req.getParameter("id");
+
+            Pessoa pessoa = pessoaDAO.buscarPorId(Integer.parseInt(id));
             req.setAttribute("pessoaDestaque", pessoa);
             req.setAttribute("tituloPagina", "Perfil da Pessoa");
             req.getRequestDispatcher("detalhe.jsp").forward(req, resp);
