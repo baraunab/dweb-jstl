@@ -40,8 +40,21 @@ language="java" %>
                             <td>${p.id}</td>
                             <!-- c:out protege a página contra ataques XSS -->
                             <td><c:out value="${p.nome}" /></td>
+                            <td><b>Teste<b/></td>
                             <td><c:out value="${p.telefone}" /></td>
                             <td><c:out value="${p.email}" /></td>
+                            <td><c:out value="${not empty p.cidade ? p.cidade.nome : '-'}" /></td>
+                            <c:choose>
+                                <c:when test="${p.cidade.nome == 'Manaus'}">
+                                    <td>Capital</td>
+                                </c:when>
+                                <c:when test="${p.cidade.nome != 'Manaus' && not empty p.cidade.nome}">
+                                    <td>Interior</td>
+                                </c:when>
+                                <c:when test="${ empty p.cidade.nome }">
+                                    <td>Indefinida</td>
+                                </c:when>
+                            </c:choose>
                             <td><c:out value="${not empty p.cidade ? p.cidade.nome : '-'}" /></td>
                             <td><c:out value="${not empty p.cidade.estado ?
                             p.cidade.estado.sigla : '-'}" /></td>
