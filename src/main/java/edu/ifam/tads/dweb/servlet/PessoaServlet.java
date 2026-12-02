@@ -13,9 +13,8 @@ public class PessoaServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         try {
-// Busca a pessoa de ID 1 no MySQL para testar a Expression Language
-
-            Pessoa pessoa = pessoaDAO.buscarPorId(1);
+            //mudança do id de pessoa com cidade_id = null
+            Pessoa pessoa = pessoaDAO.buscarPorId(4);
             req.setAttribute("pessoaDestaque", pessoa);
             req.setAttribute("tituloPagina", "Perfil da Pessoa");
             req.getRequestDispatcher("detalhe.jsp").forward(req, resp);

@@ -16,5 +16,8 @@ language="java" %>
         -->
         <p><strong>Cidade:</strong> ${not empty pessoaDestaque.cidade ? pessoaDestaque.cidade.nome : 'Não informada'}</p>
         <p><strong>Estado:</strong> ${not empty pessoaDestaque.cidade.estado ? pessoaDestaque.cidade.estado.sigla : '-'}</p>
+        <!-- adição do país --> 
+        <p><strong>País:</strong> ${not empty pessoaDestaque.cidade.estado.pais ? pessoaDestaque.cidade.estado.pais.nome : '-'}</p>
+
     </body>
 </html>
