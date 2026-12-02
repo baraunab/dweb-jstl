@@ -12,18 +12,17 @@ public class PessoaServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        String acao = req.getParameter("acao");
+        if (acao == null) {
+            acao = "listar";
+        }
         try {
-
-            //ao colocar http://localhost:8081/pessoa?id=1, o conteudo muda de acordo com o id da pessoa no sql
-            String id = req.getParameter("id");
-
-            Pessoa pessoa = pessoaDAO.buscarPorId(Integer.parseInt(id));
-            req.setAttribute("pessoaDestaque", pessoa);
-            req.setAttribute("tituloPagina", "Perfil da Pessoa");
-            req.getRequestDispatcher("detalhe.jsp").forward(req, resp);
+            if (acao.equals("listar")) {
+                req.setAttribute("listaPessoas", pessoaDAO.listar());
+                req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
+            }
         } catch (SQLException e) {
-            throw new ServletException("Erro ao acessar o banco de dados",
-                    e);
+            throw new ServletException("Erro ao listar pessoas", e);
         }
     }
 }
