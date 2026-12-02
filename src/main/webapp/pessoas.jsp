@@ -26,8 +26,17 @@ language="java" %>
                         <th>País</th>
                         <th>Ações</th>
                     </tr>
-                    <c:forEach var="p" items="${listaPessoas}">
-                        <tr>
+                    <!-- adição do varStatus -->
+                    <c:forEach var="p" items="${listaPessoas}" varStatus="status">
+                        <!-- condição para deixar as linhas listradas -->
+                        <c:choose>
+                            <c:when test="${status.index % 2 == 0}">
+                                <tr style="background-color: #f2f2f2;">
+                            </c:when>
+                            <c:otherwise>
+                                <tr>
+                            </c:otherwise>
+                        </c:choose>
                             <td>${p.id}</td>
                             <!-- c:out protege a página contra ataques XSS -->
                             <td><c:out value="${p.nome}" /></td>
