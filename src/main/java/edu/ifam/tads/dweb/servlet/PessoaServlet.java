@@ -39,7 +39,7 @@ public class PessoaServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-// OBRIGATÓRIO: definir UTF-8 antes de ler qualquer parâmetro
+        // OBRIGATÓRIO: definir UTF-8 antes de ler qualquer parâmetro
         req.setCharacterEncoding("UTF-8");
         String acao = req.getParameter("acao");
         if ("salvar".equals(acao)) {

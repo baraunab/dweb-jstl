@@ -21,11 +21,10 @@ language="java" %>
             <input type="email" id="email" name="email" value="${pessoa.email}"
             required><br><br>
             <label for="cidade">Cidade:</label><br>
-            <select id="cidade" name="cidadeId" required>
+            <select id="cidade" name="cidadeId">
             <option value="">Selecione uma cidade...</option>
             <c:forEach var="c" items="${listaCidades}">
-                <option value="${c.id}" ${pessoa.cidade.id == c.id ?
-                'selected' : ''}>
+                <option value="${c.id}" ${pessoa.cidade.id == c.id ? 'selected' : ''}>
                 <c:out value="${c.nome}" /> (<c:out
                 value="${c.estado.sigla}" />)
                 </option>
