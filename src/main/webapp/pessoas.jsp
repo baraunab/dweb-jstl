@@ -23,6 +23,7 @@ language="java" %>
                         <th>Email</th>
                         <th>Cidade</th>
                         <th>Estado</th>
+                        <th>Região</th>
                         <th>País</th>
                         <th>Ações</th>
                     </tr>
@@ -43,6 +44,7 @@ language="java" %>
                             <td><c:out value="${p.telefone}" /></td>
                             <td><c:out value="${p.email}" /></td>
                             <td><c:out value="${not empty p.cidade ? p.cidade.nome : '-'}" /></td>
+                            <td><c:out value="${not empty p.cidade.estado ? p.cidade.estado.sigla : '-'}" /></td>
                             <c:choose>
                                 <c:when test="${p.cidade.nome == 'Manaus'}">
                                     <td>Capital</td>
@@ -54,14 +56,22 @@ language="java" %>
                                     <td>Indefinida</td>
                                 </c:when>
                             </c:choose>
-                            <td><c:out value="${not empty p.cidade ? p.cidade.nome : '-'}" /></td>
-                            <td><c:out value="${not empty p.cidade.estado ?
-                            p.cidade.estado.sigla : '-'}" /></td>
-                            <td><c:out value="${not empty p.cidade.estado.pais
-                            ? p.cidade.estado.pais.nome : '-'}" /></td>
+                            <td><c:out value="${not empty p.cidade.estado.pais ? p.cidade.estado.pais.nome : '-'}" /></td>
                             <td>
-                                <a href="pessoa?acao=editar&id=${p.id}">Editar</a> |
-                                <a href="pessoa?acao=remover&id=${p.id}"onclick="return confirm('Deseja realmenteexcluir esta pessoa?');">Remover</a>
+                                <!-- Constrói a URL de edição -->
+                                <c:url var="urlEditar" value="pessoa">
+                                    <c:param name="acao" value="editar" />
+                                    <c:param name="id" value="${p.id}" />
+                                </c:url>
+
+                                <!-- Constrói a URL de remoção -->
+                                <c:url var="urlRemover" value="pessoa">
+                                    <c:param name="acao" value="remover" />
+                                    <c:param name="id" value="${p.id}" />
+                                </c:url>
+
+                                <a href="${urlEditar}">Editar</a> |
+                                <a href="${urlRemover}" onclick="return confirm('Deseja realmente excluir${p.nome}?');">Remover</a>
                             </td>
                         </tr>
                     </c:forEach>
@@ -69,6 +79,11 @@ language="java" %>
             </c:otherwise>
         </c:choose>
         <br>
-        <a href="pessoa?acao=cadastrar">Cadastrar Nova Pessoa</a>
+
+        <!-- Constrói a URL de cadastro -->
+        <c:url var="urlCadastrar" value="pessoa">
+            <c:param name="acao" value="cadastrar" />
+        </c:url>
+        <a href="${urlCadastrar}">Cadastrar Nova Pessoa</a>
     </body>
 </html>
