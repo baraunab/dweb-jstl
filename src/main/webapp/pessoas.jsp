@@ -9,6 +9,17 @@ language="java" %>
     </head>
     <body>
         <h2>Gerenciamento de Pessoas com JSTL, Servlet e MySQL</h2>
+        <c:choose>
+            <c:when test="${listaPessoas.size() == 0}">
+                <h3>Base vazia</h3>
+            </c:when>
+            <c:when test="${listaPessoas.size() > 0}">
+                <h3>${listaPessoas.size}</h3>
+            </c:when>
+            <c:otherwise>
+                <tr>
+            </c:otherwise>
+        </c:choose>
         <!-- Verifica se a lista está vazia antes de desenhar a tabela -->
         <c:choose>
             <c:when test="${empty listaPessoas}">
