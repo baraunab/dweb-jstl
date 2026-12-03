@@ -9,11 +9,14 @@ language="java" %>
     </head>
     <body>
         <h2>${not empty pessoa ? 'Editar Pessoa' : 'Cadastro de Pessoas'}</h2>
+        <c:if test='${not empty erro}'>
+            <p style='color: red;'><c:out value='${erro}'/></p>
+        </c:if>
         <form method="POST" action="pessoa" accept-charset="UTF-8">
             <!-- Campo oculto: vazio no cadastro; preenchido com o ID do banco na edição -->
             <input type="hidden" name="id" value="${pessoa.id}">
             <label for="nome">Nome:</label><br>
-            <input type="text" id="nome" name="nome" value="${pessoa.nome}" required><br><br>
+            <input type="text" id="nome" name="nome" value="${pessoa.nome}" ><br><br>
             <label for="telefone">Telefone:</label><br>
             <input type="text" id="telefone" name="telefone"
             value="${pessoa.telefone}" required><br><br>

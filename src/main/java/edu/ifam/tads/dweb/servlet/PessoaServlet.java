@@ -37,6 +37,10 @@ public class PessoaServlet extends HttpServlet {
                     pessoaDAO.remover(id);
                 }
                 resp.sendRedirect("pessoa?acao=listar");
+            } else if (acao.equals("busca")) {
+                String termo = req.getParameter("busca");
+                req.setAttribute("listaPessoas", pessoaDAO.buscarPorNome(termo));
+                req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
             }
         } catch (SQLException e) {
             throw new ServletException("Erro ao listar pessoas", e);
@@ -55,26 +59,34 @@ public class PessoaServlet extends HttpServlet {
             String telefone = req.getParameter("telefone");
             String email = req.getParameter("email");
             String cidadeIdParam = req.getParameter("cidadeId");
-            Pessoa pessoa = new Pessoa();
-            pessoa.setNome(nome);
-            pessoa.setTelefone(telefone);
-            pessoa.setEmail(email);
-            if (cidadeIdParam != null && !cidadeIdParam.isEmpty()) {
-                Cidade cidade = new Cidade();
-                cidade.setId(Integer.parseInt(cidadeIdParam));
-                pessoa.setCidade(cidade);
-            }
-            try {
-                if (idParam != null && !idParam.trim().isEmpty()) {
-                    pessoa.setId(Integer.parseInt(idParam));
-                    pessoaDAO.atualizar(pessoa);
-                } else {
-                    pessoaDAO.inserir(pessoa);
+
+            if (nome.equals(" ") || nome.isEmpty()) {
+                req.setAttribute("erro", "O nome é obrigatorio");
+                req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
+            } else {
+
+
+                Pessoa pessoa = new Pessoa();
+                pessoa.setNome(nome);
+                pessoa.setTelefone(telefone);
+                pessoa.setEmail(email);
+                if (cidadeIdParam != null && !cidadeIdParam.isEmpty()) {
+                    Cidade cidade = new Cidade();
+                    cidade.setId(Integer.parseInt(cidadeIdParam));
+                    pessoa.setCidade(cidade);
                 }
-                // Padrão Post-Redirect-Get
-                resp.sendRedirect("pessoa?acao=listar");
-            } catch (SQLException e) {
-                throw new ServletException("Erro ao salvar pessoa no banco de dados", e);
+                try {
+                    if (idParam != null && !idParam.trim().isEmpty()) {
+                        pessoa.setId(Integer.parseInt(idParam));
+                        pessoaDAO.atualizar(pessoa);
+                    } else {
+                        pessoaDAO.inserir(pessoa);
+                    }
+                    // Padrão Post-Redirect-Get
+                    resp.sendRedirect("pessoa?acao=listar");
+                } catch (SQLException e) {
+                    throw new ServletException("Erro ao salvar pessoa no banco de dados", e);
+                }
             }
         }
     }

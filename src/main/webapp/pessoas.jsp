@@ -10,21 +10,27 @@ language="java" %>
     <body>
         <h2>Gerenciamento de Pessoas com JSTL, Servlet e MySQL</h2>
 
+        <form>
+            <label type='text' id='busca' name='busca' value=''>Buscar</label>
+            <input type='text' name='busca'  value='' placeholder='Digite algo...'></input>
+            <button type='submit'>Pesquisar</button>
+        </form>
+
+
         <!-- Verifica se a lista está vazia antes de desenhar a tabela -->
         <c:choose>
             <c:when test="${listaPessoas.size() == 0}">
                 <h3>Base vazia</h3>
             </c:when>
             <c:otherwise>
-
-                <choose>
-                    <c:when test="${listaPessoas.size() > 1}">
-                        <h3><c:out value="${listaPessoas.size()}"/> pessoas cadastradas</h3>
-                    </c:when>
+                <c:choose>
                     <c:when test="${listaPessoas.size() == 1}">
                         <h3><c:out value="${listaPessoas.size()}"/> pessoa cadastrada</h3>
                     </c:when>
-                </choose>
+                    <c:when test="${listaPessoas.size() > 1}">
+                        <h3><c:out value="${listaPessoas.size()}"/> pessoas cadastradas</h3>
+                    </c:when>
+                </c:choose>
 
                 <table border="1" cellpadding="5">
                     <tr>
