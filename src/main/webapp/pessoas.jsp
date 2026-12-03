@@ -9,23 +9,23 @@ language="java" %>
     </head>
     <body>
         <h2>Gerenciamento de Pessoas com JSTL, Servlet e MySQL</h2>
+
+        <!-- Verifica se a lista está vazia antes de desenhar a tabela -->
         <c:choose>
             <c:when test="${listaPessoas.size() == 0}">
                 <h3>Base vazia</h3>
             </c:when>
-            <c:when test="${listaPessoas.size() > 0}">
-                <h3>${listaPessoas.size}</h3>
-            </c:when>
             <c:otherwise>
-                <tr>
-            </c:otherwise>
-        </c:choose>
-        <!-- Verifica se a lista está vazia antes de desenhar a tabela -->
-        <c:choose>
-            <c:when test="${empty listaPessoas}">
-                <p>Nenhuma pessoa cadastrada até o momento.</p>
-            </c:when>
-            <c:otherwise>
+
+                <choose>
+                    <c:when test="${listaPessoas.size() > 1}">
+                        <h3><c:out value="${listaPessoas.size()}"/> pessoas cadastradas</h3>
+                    </c:when>
+                    <c:when test="${listaPessoas.size() == 1}">
+                        <h3><c:out value="${listaPessoas.size()}"/> pessoa cadastrada</h3>
+                    </c:when>
+                </choose>
+
                 <table border="1" cellpadding="5">
                     <tr>
                         <th>ID</th>
