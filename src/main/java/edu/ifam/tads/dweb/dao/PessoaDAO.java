@@ -125,14 +125,14 @@ public class PessoaDAO {
 
     public List<Pessoa> buscarPorNome (String termo) throws SQLException{
         List<Pessoa> listaBusca = new ArrayList<>();
-        String sql = "SELECT p.id, p.nome, p.telefone, p.email," +
-                "c.id AS cidade_id, c.nome AS cidade_nome," +
-                "e.id AS estado_id, e.nome AS estado_nome, e.sigla AS estado_sigla," +
-                "pa.id AS pais_id, pa.nome AS pais_nome, pa.sigla AS pais_sigla" +
-                "FROM pessoa p" +
-                "LEFT JOIN cidade c ON p.cidade_id = c.id" +
-                "LEFT JOIN estado e ON c.estado_id = e.id" +
-                "LEFT JOIN pais pa ON e.pais_id = pa.id" +
+        String sql = "SELECT p.id, p.nome, p.telefone, p.email, " +
+                "c.id AS cidade_id, c.nome AS cidade_nome, " +
+                "e.id AS estado_id, e.nome AS estado_nome, e.sigla AS estado_sigla, " +
+                "pa.id AS pais_id, pa.nome AS pais_nome, pa.sigla AS pais_sigla " +
+                "FROM pessoa p " +
+                "LEFT JOIN cidade c ON p.cidade_id = c.id " +
+                "LEFT JOIN estado e ON c.estado_id = e.id " +
+                "LEFT JOIN pais pa ON e.pais_id = pa.id " +
                 "WHERE p.nome LIKE  ?" +
                 "ORDER BY p.id;";
 

@@ -20,7 +20,12 @@ public class PessoaServlet extends HttpServlet {
         }
         try {
             if (acao.equals("listar")) {
-                req.setAttribute("listaPessoas", pessoaDAO.listar());
+                String busca = req.getParameter("busca");
+                if (busca != null) {
+                    req.setAttribute("listaPessoas", pessoaDAO.buscarPorNome(busca));
+                } else {
+                    req.setAttribute("listaPessoas", pessoaDAO.listar());
+                }
                 req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
             } else if (acao.equals("cadastrar")) {
             req.setAttribute("listaCidades", cidadeDAO.listar());
@@ -37,10 +42,6 @@ public class PessoaServlet extends HttpServlet {
                     pessoaDAO.remover(id);
                 }
                 resp.sendRedirect("pessoa?acao=listar");
-            } else if (acao.equals("busca")) {
-                String termo = req.getParameter("busca");
-                req.setAttribute("listaPessoas", pessoaDAO.buscarPorNome(termo));
-                req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
             }
         } catch (SQLException e) {
             throw new ServletException("Erro ao listar pessoas", e);
