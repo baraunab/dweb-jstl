@@ -113,4 +113,14 @@ public class PessoaDAO {
             stmt.executeUpdate();
         }
     }
+
+    public void remover(int id) throws SQLException {
+        String sql = "DELETE FROM pessoa WHERE id = ?";
+        try (Connection conn = Conexao.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        }
+    }
+
 }

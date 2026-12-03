@@ -32,7 +32,13 @@ language="java" %>
             </select><br><br>
             <!-- mudança do botao para edicao ou para cadastrp-->
             <button type="submit" name="acao" value="salvar">${not empty pessoa ? 'Atualizar' : 'Cadastrar'}</button>
-            <a href="pessoa?acao=listar">Cancelar</a>
+
+            <!-- Constrói a URL de listar -->
+
+            <c:url var="urlListar" value="pessoa">
+                <c:param name="acao" value="listar" />
+            </c:url>
+            <a href="${urlListar}">Cancelar</a>
         </form>
     </body>
 </html>

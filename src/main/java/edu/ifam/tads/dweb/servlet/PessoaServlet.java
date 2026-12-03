@@ -30,6 +30,13 @@ public class PessoaServlet extends HttpServlet {
                 req.setAttribute("pessoa", pessoaDAO.buscarPorId(id));
                 req.setAttribute("listaCidades", cidadeDAO.listar());
                 req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
+            } else if (acao.equals("remover")) {
+                String idParam = req.getParameter("id");
+                if (idParam != null && !idParam.isEmpty()) {
+                    int id = Integer.parseInt(idParam);
+                    pessoaDAO.remover(id);
+                }
+                resp.sendRedirect("pessoa?acao=listar");
             }
         } catch (SQLException e) {
             throw new ServletException("Erro ao listar pessoas", e);
