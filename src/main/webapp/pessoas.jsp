@@ -106,12 +106,6 @@ language="java" %>
                                         <c:param name="id" value="${p.id}" />
                                     </c:url>
 
-                                    <!-- Constrói a URL de remoção -->
-                                    <c:url var="urlRemover" value="pessoa">
-                                        <c:param name="acao" value="remover" />
-                                        <c:param name="id" value="${p.id}" />
-                                    </c:url>
-
                                     <!-- Constrói a URL de detalhe -->
                                     <c:url var="urlDetalhe" value="pessoa">
                                         <c:param name="acao" value="detalhe" />
@@ -119,7 +113,12 @@ language="java" %>
                                     </c:url>
 
                                     <a href="${urlEditar}">Editar</a> |
-                                    <a href="${urlRemover}" onclick="return confirm('Deseja realmente excluir${p.nome}?');">Remover</a> |
+
+                                    <form method="POST" action="pessoa?acao=remover" style="display:inline;">
+                                        <input type="hidden" name="id" value="${p.id}">
+                                        <button type="submit">Remover</button>
+                                    </form> |
+
                                     <a href="${urlDetalhe}">Detalhe</a>
                                 </td>
                             </tr>

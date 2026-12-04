@@ -1,6 +1,8 @@
 package edu.ifam.tads.dweb.dao;
 import edu.ifam.tads.dweb.model.Cidade;
 import edu.ifam.tads.dweb.model.Estado;
+import edu.ifam.tads.dweb.model.Pessoa;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,5 +30,17 @@ public class CidadeDAO {
             }
         }
         return lista;
+    }
+
+    public void inserir(Cidade c) throws SQLException {
+        String sql = "INSERT INTO cidade (nome, estado_id) " +
+                "VALUES (?, ?);";
+        try (Connection conn = Conexao.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, c.getNome());
+            stmt.setInt(2, 1);
+
+            stmt.executeUpdate();
+        }
     }
 }
