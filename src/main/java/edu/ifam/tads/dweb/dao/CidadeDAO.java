@@ -19,6 +19,7 @@ public class CidadeDAO {
                 Estado estado = new Estado();
                 estado.setId(rs.getInt("estado_id"));
                 estado.setSigla(rs.getString("estado_sigla"));
+
                 Cidade cidade = new Cidade();
                 cidade.setId(rs.getInt("id"));
                 cidade.setNome(rs.getString("nome"));
