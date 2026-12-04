@@ -113,8 +113,15 @@ language="java" %>
                                         <c:param name="id" value="${p.id}" />
                                     </c:url>
 
+                                    <!-- Constrói a URL de detalhe -->
+                                    <c:url var="urlDetalhe" value="pessoa">
+                                        <c:param name="acao" value="detalhe" />
+                                        <c:param name="id" value="${p.id}" />
+                                    </c:url>
+
                                     <a href="${urlEditar}">Editar</a> |
-                                    <a href="${urlRemover}" onclick="return confirm('Deseja realmente excluir${p.nome}?');">Remover</a>
+                                    <a href="${urlRemover}" onclick="return confirm('Deseja realmente excluir${p.nome}?');">Remover</a> |
+                                    <a href="${urlDetalhe}">Detalhe</a>
                                 </td>
                             </tr>
                         </c:if>

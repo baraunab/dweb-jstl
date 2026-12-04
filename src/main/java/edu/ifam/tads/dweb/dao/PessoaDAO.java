@@ -3,6 +3,9 @@ import edu.ifam.tads.dweb.model.Cidade;
 import edu.ifam.tads.dweb.model.Estado;
 import edu.ifam.tads.dweb.model.Pais;
 import edu.ifam.tads.dweb.model.Pessoa;
+import jakarta.servlet.ServletException;
+import org.apache.catalina.loader.ParallelWebappClassLoader;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -145,5 +148,25 @@ public class PessoaDAO {
             }
         }
         return listaBusca;
+    }
+
+    public boolean existeEmail(String email, Integer ignorarID) throws SQLException {
+        String sql = "select count(email) from pessoa where email = ? and id != ?;";
+        int valor = 0;
+        try (Connection conn = Conexao.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);) {
+            stmt.setString(1, email);
+            stmt.setInt(2, ignorarID);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                valor = rs.getInt("count(email)");
+            }
+            if (valor == 0) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+
     }
 }

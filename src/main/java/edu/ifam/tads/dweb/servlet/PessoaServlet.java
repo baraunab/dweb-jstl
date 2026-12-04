@@ -36,8 +36,8 @@ public class PessoaServlet extends HttpServlet {
                 req.setAttribute("listaCidades", cidadeDAO.listar());
                 req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
             } else if (acao.equals("cadastrar")) {
-            req.setAttribute("listaCidades", cidadeDAO.listar());
-            req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
+                req.setAttribute("listaCidades", cidadeDAO.listar());
+                req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
             } else if (acao.equals("editar")) {
                 int id = Integer.parseInt(req.getParameter("id"));
                 req.setAttribute("pessoa", pessoaDAO.buscarPorId(id));
@@ -50,6 +50,11 @@ public class PessoaServlet extends HttpServlet {
                     pessoaDAO.remover(id);
                 }
                 resp.sendRedirect("pessoa?acao=listar&msg=deletado");
+            } else if (acao.equals("detalhe")) {
+                int id = Integer.parseInt(req.getParameter("id"));
+                req.setAttribute("pessoa", pessoaDAO.buscarPorId(id));
+                req.setAttribute("listaCidades", cidadeDAO.listar());
+                req.getRequestDispatcher("detalhe.jsp").forward(req, resp);
             }
         } catch (SQLException e) {
             throw new ServletException("Erro ao listar pessoas", e);
@@ -68,6 +73,25 @@ public class PessoaServlet extends HttpServlet {
             String telefone = req.getParameter("telefone");
             String email = req.getParameter("email");
             String cidadeIdParam = req.getParameter("cidadeId");
+
+            try {
+                if (pessoaDAO.existeEmail(email, Integer.parseInt(idParam))) {
+                    req.setAttribute("nome", nome);
+                    req.setAttribute("email", email);
+                    req.setAttribute("telefone", telefone);
+                    req.setAttribute("cidadeId", cidadeIdParam);
+                    req.setAttribute("listaCidades", cidadeDAO.listar());
+                    req.setAttribute("msg", "duplicado");
+                    if (idParam != null) {
+                        req.setAttribute("pessoa", pessoaDAO.buscarPorId(Integer.parseInt(idParam)));
+                    }
+                    req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
+
+                    return;
+                }
+            } catch (SQLException e) {
+                throw new ServletException("Erro ao salvar pessoa no banco de dados", e);
+            }
 
             if (nome.equals(" ") || nome.isEmpty()) {
                 req.setAttribute("erro", "O nome é obrigatorio");
